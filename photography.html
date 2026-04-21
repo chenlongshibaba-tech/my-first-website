@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行摄影作品 - 凯伦的美好世界</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* 顶部导航 */
+        .header {
+            background: white;
+            padding: 20px 50px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #00b4db;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #11998e;
+        }
+
+        /* 标题区域 */
+        .page-title {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: white;
+        }
+
+        .page-title h1 {
+            font-size: 42px;
+            background: linear-gradient(135deg, #00b4db, #11998e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-title p {
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* 作品网格 */
+        .works-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .work-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .work-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .work-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+
+        .work-info {
+            padding: 20px;
+        }
+
+        .work-info h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .work-info p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .work-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #f0f9ff;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #11998e;
+            margin-top: 10px;
+        }
+
+        /* 大图预览 */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .work-image {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <div class="header">
+        <a href="index.html#skills" class="back-btn">← 返回</a>
+    </div>
+
+    <!-- 标题 -->
+    <div class="page-title">
+        <h1>📷 旅行摄影作品</h1>
+        <p>用镜头记录世界的美好</p>
+    </div>
+
+    <!-- 作品展示 -->
+    <div class="works-container">
+        <div class="works-grid">
+            <!-- 作品1 -->
+            <div class="work-item">
+                <img class="work-image" src="images/photo1.jpg" alt="日本樱花">
+                <div class="work-info">
+                    <h3>京都樱花季</h3>
+                    <p>漫步在哲学之道，粉色樱花瓣随风飘落，古老的寺庙与春天的浪漫完美融合。</p>
+                    <span class="work-tag">日本</span>
+                    <span class="work-tag">樱花</span>
+                    <span class="work-tag">2024.04</span>
+                </div>
+            </div>
+
+            <!-- 作品2 -->
+            <div class="work-item">
+                <img class="work-image" src="images/photo2.jpg" alt="冰岛极光">
+                <div class="work-info">
+                    <h3>冰岛极光之夜</h3>
+                    <p>在零下二十度的夜空下，等待了三个小时，终于捕捉到这场绿色的极光盛宴。</p>
+                    <span class="work-tag">冰岛</span>
+                    <span class="work-tag">极光</span>
+                    <span class="work-tag">2024.02</span>
+                </div>
+            </div>
+
+            <!-- 作品3 -->
+            <div class="work-item">
+                <img class="work-image" src="images/photo3.jpg" alt="西藏风光">
+                <div class="work-info">
+                    <h3>西藏羊卓雍措</h3>
+                    <p>海拔4441米的圣湖，湖水蓝得不可思议，远处雪山环绕，宛如仙境。</p>
+                    <span class="work-tag">西藏</span>
+                    <span class="work-tag">圣湖</span>
+                    <span class="work-tag">2023.09</span>
+                </div>
+            </div>
+
+            <!-- 作品4 -->
+            <div class="work-item">
+                <img class="work-image" src="images/photo4.jpg" alt="云南梯田">
+                <div class="work-info">
+                    <h3>元阳梯田日出</h3>
+                    <p>凌晨五点守候，当第一缕阳光洒在梯田上，水面倒映着天空的云彩，美得震撼。</p>
+                    <span class="work-tag">云南</span>
+                    <span class="work-tag">梯田</span>
+                    <span class="work-tag">2023.03</span>
+                </div>
+            </div>
+
+            <!-- 作品5 -->
+            <div class="work-item">
+                <img class="work-image" src="images/photo5.jpg" alt="古镇风情">
+                <div class="work-info">
+                    <h3>江南水乡夜色</h3>
+                    <p>夜晚的乌镇，灯火倒映在河水中，乌篷船缓缓划过，时光仿佛静止。</p>
+                    <span class="work-tag">江南</span>
+                    <span class="work-tag">古镇</span>
+                    <span class="work-tag">2023.11</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 大图预览 -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">×</span>
+        <img id="lightbox-img" src="" alt="大图预览">
+    </div>
+
+    <script>
+        // 获取所有图片
+        var images = document.querySelectorAll('.work-image');
+        var lightbox = document.getElementById('lightbox');
+        var lightboxImg = document.getElementById('lightbox-img');
+
+        // 给每张图片添加点击监听
+        images.forEach(function(img) {
+            img.addEventListener('click', function() {
+                lightboxImg.src = this.src;
+                lightbox.classList.add('active');
+            });
+        });
+
+        // 点击关闭
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+        }
+
+        // 点击背景关闭
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>

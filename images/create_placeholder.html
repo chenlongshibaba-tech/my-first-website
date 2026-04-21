@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>生成占位图片</title>
+    <style>
+        canvas {
+            border: 2px solid #333;
+            margin: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <h1>点击按钮生成占位图片</h1>
+    <canvas id="canvas" width="500" height="500"></canvas>
+    <br>
+    <button onclick="downloadImage()">下载图片</button>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        // 绘制渐变背景
+        const gradient = ctx.createLinearGradient(0, 0, 500, 500);
+        gradient.addColorStop(0, '#667eea');
+        gradient.addColorStop(1, '#764ba2');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 500, 500);
+
+        // 绘制文字
+        ctx.fillStyle = 'white';
+        ctx.font = 'bold 40px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('凯伦的头像', 250, 230);
+        ctx.font = '24px Arial';
+        ctx.fillText('500 x 500', 250, 280);
+
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.download = 'avatar.jpg';
+            link.href = canvas.toDataURL('image/jpeg', 0.9);
+            link.click();
+        }
+    </script>
+</body>
+</html>

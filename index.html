@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<!--
+===========================================
+这是什么：HTML5文档的声明
+为什么要有：告诉浏览器"我是HTML5"，这样浏览器才能正确显示
+格式说明：必须是第一行，不能有任何东西在它前面
+===========================================
+-->
+<html lang="zh-CN">
+<!--
+===========================================
+<html>标签：整个网页的根元素，所有内容都在它里面
+lang="zh-CN"：告诉浏览器和搜索引擎"这个网页是中文的"
+为什么重要：帮助浏览器选择正确的字体，帮助搜索引擎理解内容
+===========================================
+-->
+
+<head>
+    <!--
+    ===========================================
+    <head>标签：网页的"大脑"，放的是看不见的信息
+    比如：网页标题、字符编码、引入的样式、引入的字体等
+    ===========================================
+    -->
+
+    <!-- 字符编码：支持中文 -->
+    <meta charset="UTF-8">
+
+    <!-- 视口设置：让网页在手机上也能正常显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 网页标题：显示在浏览器标签页上 -->
+    <title>凯伦的美好世界</title>
+
+    <!--
+    -------------------------------------------
+    引入外部CSS文件
+    -------------------------------------------
+    rel="stylesheet"：告诉浏览器这是样式表
+    href="style.css"：CSS文件的路径
+    -------------------------------------------
+    -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 引入Google艺术字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!--
+    ===========================================
+    导航栏
+    ===========================================
+    -->
+    <nav>
+        <div class="nav-links">
+            <!-- 页面内跳转：#开头 -->
+            <a href="#about">关于</a>
+            <a href="#skills">技能</a>
+            <a href="#works">作品</a>
+            <a href="#contact">联系</a>
+            <!-- 外部链接：新标签页打开 -->
+            <a href="https://weibo.com" target="_blank">微博</a>
+            <a href="https://xiaohongshu.com" target="_blank">小红书</a>
+        </div>
+    </nav>
+
+    <!--
+    ===========================================
+    首屏Hero区域
+    ===========================================
+    -->
+    <section class="hero">
+        <!-- 视频背景：自动播放、静音、循环 -->
+        <video class="hero-video" autoplay muted loop>
+            <source src="images/b.mp4" type="video/mp4">
+        </video>
+
+        <!-- 音乐按钮 -->
+        <button id="musicBtn" class="music-btn-small">🎵</button>
+
+        <!-- 标题内容 -->
+        <div class="hero-content">
+            <h1>凯伦的美好世界</h1>
+            <p>用镜头记录世界，用故事连接人心</p>
+        </div>
+
+        <!-- 背景音乐：需要用户点击才能播放 -->
+        <audio id="bgMusic" loop>
+            <source src="images/菜园子不CAi - 泸沽湖.mp3" type="audio/mpeg">
+        </audio>
+    </section>
+
+    <!--
+    ===========================================
+    关于我区域
+    ===========================================
+    -->
+    <section id="about" class="about-section">
+        <h2 class="section-title">关于我</h2>
+
+        <div class="about-content">
+            <!-- 头像 -->
+            <div class="about-avatar">
+                <div class="avatar-circle">
+                    <!--
+                    loading="lazy" 是什么？
+                    -------------------------------------------
+                    懒加载：图片进入视口（用户能看到的位置）时才加载
+                    好处：页面打开更快，节省流量
+                    -------------------------------------------
+                    -->
+                    <img src="images/avatar.jpg" alt="凯伦的头像" loading="lazy">
+                </div>
+            </div>
+
+            <!-- 个人信息 -->
+            <div class="about-info">
+                <div class="about-name">凯伦</div>
+                <div class="about-title">✈️ 旅行博主 | 📷 摄影师 | 🎬 视频创作者</div>
+                <div class="about-desc">
+                    你好！请叫我叼毛。在过去3年里，我走遍了20多个国家，用镜头记录下无数精彩的瞬间。我相信每一次旅行都是一次成长，每一个故事都值得被分享。
+                </div>
+
+                <!-- 数据统计 -->
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">国家</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">年旅行</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">作品</div>
+                    </div>
+                </div>
+
+                <!-- 跳转链接 -->
+                <a href="journey.html" class="about-link">🗺️ 查看我的人生地图</a>
+            </div>
+        </div>
+    </section>
+
+    <!--
+    ===========================================
+    技能区域
+    ===========================================
+    -->
+    <section id="skills" class="skills-section">
+        <h2 class="section-title">我的技能</h2>
+
+        <div class="skills-grid">
+            <!-- 技能卡片1：旅行摄影 -->
+            <div class="skill-card-container">
+                <a href="photography.html" class="skill-card-link">
+                    <div class="skill-card-flip">
+                        <div class="skill-card-front">
+                            <div class="skill-icon">📷</div>
+                            <h3>旅行摄影</h3>
+                            <p>风光 · 人文 · 街拍</p>
+                            <span class="flip-hint">悬停查看详情</span>
+                        </div>
+                        <div class="skill-card-back">
+                            <h3>旅行摄影</h3>
+                            <p>擅长风光、人文、街拍，用镜头捕捉旅途中的美好瞬间。已拍摄50+组作品。</p>
+                            <span class="skill-btn">点击查看作品 →</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 技能卡片2：旅行写作 -->
+            <div class="skill-card-container">
+                <a href="writing.html" class="skill-card-link">
+                    <div class="skill-card-flip">
+                        <div class="skill-card-front">
+                            <div class="skill-icon">✍️</div>
+                            <h3>旅行写作</h3>
+                            <p>故事 · 游记 · 攻略</p>
+                            <span class="flip-hint">悬停查看详情</span>
+                        </div>
+                        <div class="skill-card-back">
+                            <h3>旅行写作</h3>
+                            <p>用文字讲述旅行故事，传递真实感受。已发表30+篇文章。</p>
+                            <span class="skill-btn">点击查看作品 →</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 技能卡片3：视频剪辑 -->
+            <div class="skill-card-container">
+                <a href="video.html" class="skill-card-link">
+                    <div class="skill-card-flip">
+                        <div class="skill-card-front">
+                            <div class="skill-icon">🎬</div>
+                            <h3>视频剪辑</h3>
+                            <p>Vlog · 短视频 · 纪录片</p>
+                            <span class="flip-hint">悬停查看详情</span>
+                        </div>
+                        <div class="skill-card-back">
+                            <h3>视频剪辑</h3>
+                            <p>制作旅行Vlog，记录旅途中的精彩时刻。已制作20+视频作品。</p>
+                            <span class="skill-btn">点击查看作品 →</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!--
+    ===========================================
+    精选作品区域
+    ===========================================
+    -->
+    <section id="works" class="works-section">
+        <h2 class="section-title">精选作品</h2>
+
+        <div class="works-grid">
+            <!-- 作品卡片1 -->
+            <a href="video-player.html" style="text-decoration: none; color: inherit;">
+                <div class="work-card">
+                    <div class="work-image">
+                        <img src="images/work1.png" alt="日本樱花季" loading="lazy">
+                    </div>
+                    <span class="work-date">2024.04</span>
+                    <div class="work-overlay">
+                        <div class="work-tags">
+                            <span class="work-tag">日本</span>
+                            <span class="work-tag">樱花</span>
+                        </div>
+                        <div class="work-content">
+                            <h3>日本樱花季</h3>
+                            <p>在京都的樱花雨中漫步，记录春天的浪漫与诗意</p>
+                        </div>
+                    </div>
+                    <span class="work-arrow">→</span>
+                </div>
+            </a>
+
+            <!-- 作品卡片2 -->
+            <a href="video-player.html" style="text-decoration: none; color: inherit;">
+                <div class="work-card">
+                    <div class="work-image">
+                        <img src="images/work2.png" alt="冰岛极光之旅" loading="lazy">
+                    </div>
+                    <span class="work-date">2024.02</span>
+                    <div class="work-overlay">
+                        <div class="work-tags">
+                            <span class="work-tag">冰岛</span>
+                            <span class="work-tag">极光</span>
+                        </div>
+                        <div class="work-content">
+                            <h3>冰岛极光之旅</h3>
+                            <p>追逐北极光，在世界尽头感受大自然的震撼</p>
+                        </div>
+                    </div>
+                    <span class="work-arrow">→</span>
+                </div>
+            </a>
+
+            <!-- 作品卡片3 -->
+            <a href="video-player.html" style="text-decoration: none; color: inherit;">
+                <div class="work-card">
+                    <div class="work-image">
+                        <img src="images/work3.png" alt="西藏朝圣路" loading="lazy">
+                    </div>
+                    <span class="work-date">2023.09</span>
+                    <div class="work-overlay">
+                        <div class="work-tags">
+                            <span class="work-tag">西藏</span>
+                            <span class="work-tag">圣湖</span>
+                        </div>
+                        <div class="work-content">
+                            <h3>西藏朝圣路</h3>
+                            <p>在雪域高原寻找心灵的平静，遇见最纯粹的自己</p>
+                        </div>
+                    </div>
+                    <span class="work-arrow">→</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!--
+    ===========================================
+    联系区域
+    ===========================================
+    -->
+    <div class="contact-section" id="contact">
+        <div class="contact-content">
+            <h2>合作联系</h2>
+            <p>商务合作、内容约稿、旅行咨询，欢迎随时联系我</p>
+            <a href="mailto:chenchen@example.com" class="contact-btn">联系我</a>
+        </div>
+
+        <!-- 波浪动画 -->
+        <div class="wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="#ffffff"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="#ffffff"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="#ffffff"></path>
+            </svg>
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="#ffffff"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="#ffffff"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="#ffffff"></path>
+            </svg>
+        </div>
+    </div>
+
+    <!--
+    ===========================================
+    页脚
+    ===========================================
+    -->
+    <footer>
+        <p>© 2024 凯伦的美好世界. All rights reserved.</p>
+    </footer>
+
+    <!--
+    -------------------------------------------
+    引入外部JavaScript文件
+    -------------------------------------------
+    src="script.js"：JS文件的路径
+    放在</body>之前：确保页面元素加载完成后再执行JS
+    -------------------------------------------
+    -->
+    <script src="script.js"></script>
+</body>
+</html>
